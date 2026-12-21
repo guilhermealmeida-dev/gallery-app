@@ -32,3 +32,19 @@ de imagens.
 Organizar o sistema em componentes com
 responsabilidades bem definidas, facilitando
 sua manutenção, evolução e integração.
+
+
+## 5. Navegação da Aplicação
+
+A navegação entre as páginas do PicNest será
+gerenciada utilizando React Router.
+
+As definições de rotas ficarão centralizadas
+na pasta `src/app/routes`, permitindo organizar
+a navegação e o acesso às diferentes
+funcionalidades da aplicação.
+
+As páginas serão organizadas dentro de seus
+respectivos módulos em `src/features`.
+
+
