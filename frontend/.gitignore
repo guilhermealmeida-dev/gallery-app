@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Personal study materials
+x_Estudando_em_conjunto/
