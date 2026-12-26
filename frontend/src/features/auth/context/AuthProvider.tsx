@@ -41,17 +41,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   async function handleLogin(data: LoginRequest): Promise<void> {
-    setIsLoading(true);
+    // Não ligamos o isLoading global aqui: ele significa "restaurando a sessão".
+    // Se ligasse, o PublicRoute trocaria a página por "Carregando..." durante o
+    // login, desmontando o formulário (e perdendo os campos e a mensagem de erro).
+    // O estado de "enviando" fica no próprio formulário.
+    const response = await loginService(data);
 
-    try {
-      const response = await loginService(data);
+    localStorage.setItem("picnest_token", response.token);
 
-      localStorage.setItem("picnest_token", response.token);
-
-      setUser(response.user);
-    } finally {
-      setIsLoading(false);
-    }
+    setUser(response.user);
   }
 
   function handleLogout(): void {
